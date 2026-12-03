@@ -110,28 +110,6 @@
       text-transform: uppercase;
     }
 
-    .hud-music-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      font-weight: bold;
-      padding: 4px 8px;
-      border-radius: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.2s;
-    }
-
-    .hud-music-btn.playing {
-      background: var(--accent);
-      color: #000;
-      border-color: var(--accent);
-    }
-
     /* Zonas invisibles de tap lateral */
     .tap-overlay {
       position: absolute;
@@ -395,7 +373,6 @@
   <!-- HUD -->
   <div class="hud-header">
     <div class="hud-title">★ PS3 wrapped 2026 ★</div>
-    <button class="hud-music-btn" id="btnMusicPlay">▶ PLAY MÚSICA</button>
   </div>
 
   <!-- Tap Zones -->
@@ -410,7 +387,7 @@
     <!-- SLIDE 0: PORTADA -->
     <section class="slide active" data-accent="#d4ff00">
       <div class="slide-eyebrow">ARCHIVO ANUAL · 2026</div>
-      <h1 class="story-title" style="transform: rotate(-2deg);">FELIZ PRIMA VERGA PS3</h1>
+      <h1 class="story-title" style="transform: rotate(-2deg);">PS3 WRAPPED 2026</h1>
       <p class="brief" style="margin-top:14px;">365 días de alertas de viento Zonda, asados reprogramados por frío, cadenas falsas de WhatsApp y debates técnicos que nadie pidió. Así funcionó el grupo este año.</p>
     </section>
 
@@ -698,7 +675,7 @@
     <button class="story-nav-btn" id="btnSNext">▶</button>
   </div>
 
-  <audio id="localAudioPlayer" src="musica.mp3" loop preload="none"></audio>
+  <audio id="localAudioPlayer" src="musica.mp3" autoplay loop preload="auto"></audio>
 </div>
 
 <script>
@@ -707,7 +684,6 @@
   const storyIdx = document.getElementById('storyIdx');
   const btnSPrev = document.getElementById('btnSPrev');
   const btnSNext = document.getElementById('btnSNext');
-  const btnMusicPlay = document.getElementById('btnMusicPlay');
   const localAudioPlayer = document.getElementById('localAudioPlayer');
   let currentIndex = 0;
 
@@ -776,19 +752,23 @@
     }
   }, { passive: true });
 
-  btnMusicPlay.addEventListener('click', () => {
-    if (localAudioPlayer.paused) {
-      localAudioPlayer.play().then(() => {
-        btnMusicPlay.classList.add('playing');
-        btnMusicPlay.textContent = '❚❚ PAUSAR';
-      }).catch(() => {
-        alert("No se encontró 'musica.mp3' en la carpeta del proyecto.");
-      });
-    } else {
-      localAudioPlayer.pause();
-      btnMusicPlay.classList.remove('playing');
-      btnMusicPlay.textContent = '▶ PLAY MÚSICA';
+  let musicStarted = false;
+  function startMusic() {
+    if (musicStarted) return;
+    const playPromise = localAudioPlayer.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        musicStarted = true;
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+          document.removeEventListener(evt, startMusic, true);
+        });
+      }).catch(() => {});
     }
+  }
+
+  startMusic();
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+    document.addEventListener(evt, startMusic, true);
   });
 
   updateStory(0);
