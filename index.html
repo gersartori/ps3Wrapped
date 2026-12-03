@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Resumen anual PS3 Wrapped 2026: estadísticas, hitos y fichas del grupo." />
+  <meta name="theme-color" content="#070709" />
+  <meta property="og:title" content="★ PS3 WRAPPED 2026 ★" />
+  <meta property="og:description" content="365 días de alertas de viento Zonda, asados reprogramados por frío y debates técnicos que nadie pidió." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>★</text></svg>" />
+  <title>★ PS3 WRAPPED 2026 ★</title>
+  <style>
+    :root {
+      --accent: #d4ff00;
+      --acid: #d4ff00;
+      --magenta: #ff2a85;
+      --cyan: #00f0ff;
+      --orange: #ff5e00;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --gold: #fbbf24;
+      --bg-dark: #070709;
+      --font-display: 'Impact', 'Arial Black', sans-serif;
+      --font-mono: 'Courier New', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Contenedor móvil con el collage de fondo */
+    .mobile-shell {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      background-image: linear-gradient(rgba(7, 7, 9, 0.88), rgba(7, 7, 9, 0.94)), url('image_1.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-left: 1px solid rgba(255,255,255,0.1);
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    @media (min-width: 480px) {
+      .mobile-shell {
+        height: 92vh;
+        border-radius: 16px;
+        box-shadow: 0 24px 50px rgba(0,0,0,0.8);
+      }
+    }
+
+    /* Barras de progreso tipo Stories */
+    .progress-timeline {
+      display: flex;
+      gap: 3px;
+      padding: 12px 16px 4px;
+      z-index: 40;
+    }
+
+    .progress-step {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+    }
+
+    .progress-step.viewed {
+      background: #fff;
+    }
+
+    .progress-step.active {
+      background: var(--accent);
+    }
+
+    /* Controles HUD */
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 16px 12px;
+      z-index: 40;
+    }
+
+    .hud-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+    }
+
+    .hud-music-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .hud-music-btn.playing {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+
+    /* Zonas invisibles de tap lateral */
+    .tap-overlay {
+      position: absolute;
+      inset: 60px 0 60px 0;
+      display: flex;
+      z-index: 30;
+    }
+
+    .tap-zone {
+      flex: 1;
+    }
+
+    /* Visor de Slides */
+    .slides-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 16px 24px 80px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      animation: zoomFade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes zoomFade {
+      from { transform: scale(0.97); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Estilo Editorial Wrapped */
+    .slide-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1.story-title {
+      font-family: var(--font-display);
+      font-size: 3.3rem;
+      line-height: 0.88;
+      text-transform: uppercase;
+      word-wrap: break-word;
+      color: var(--accent);
+    }
+
+    h2.slide-header {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    p.brief {
+      font-size: 16.5px;
+      font-weight: 400;
+      line-height: 1.42;
+      color: #e5e5eb;
+    }
+
+    /* Tarjetas de Datos de alto contraste */
+    .spotlight-card {
+      background: rgba(14, 14, 20, 0.85);
+      border: 3px solid var(--accent);
+      padding: 16px;
+      margin-top: 14px;
+      transform: rotate(-1.5deg);
+    }
+
+    .badge-number {
+      font-family: var(--font-display);
+      font-size: 3.9rem;
+      line-height: 0.82;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .badge-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .card-paragraph {
+      font-size: 14px;
+      line-height: 1.4;
+      color: #c5c5cf;
+      margin-top: 6px;
+    }
+
+    .accent-tag {
+      background: var(--accent);
+      color: #000;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      align-self: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .quotation-style {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: #fff;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-top: 14px;
+    }
+
+    .cite {
+      font-size: 11px;
+      color: var(--accent);
+      display: block;
+      margin-top: 5px;
+    }
+
+    /* Gráfico de rankings */
+    .bars-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .bar-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 50px;
+    }
+
+    /* Footer de control de slides */
+    .slides-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      z-index: 40;
+      background: linear-gradient(to top, var(--bg-dark), rgba(0,0,0,0));
+    }
+
+    .story-nav-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.4);
+      font-size: 18px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+    }
+
+    .index-indicator {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Fichas individuales */
+    .avatar-wrapper {
+      position: relative;
+      background: rgba(255,255,255,0.05);
+      border: 1px dashed var(--accent);
+      width: 56px;
+      height: 56px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .bullets {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bullet {
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: #d8d8e2;
+    }
+
+    .bullets-label {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Chips minimalistas */
+    .badges-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .minibadge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 12px;
+    }
+
+    .minibadge.glow {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<div class="mobile-shell" id="storyShell">
+  <!-- Progress Bars -->
+  <div class="progress-timeline" id="progressRoot"></div>
+
+  <!-- HUD -->
+  <div class="hud-header">
+    <div class="hud-title">★ PS3 wrapped 2026 ★</div>
+    <button class="hud-music-btn" id="btnMusicPlay">▶ PLAY MÚSICA</button>
+  </div>
+
+  <!-- Tap Zones -->
+  <div class="tap-overlay">
+    <div class="tap-zone" id="tapLeft" title="Anterior"></div>
+    <div class="tap-zone" id="tapRight" title="Siguiente"></div>
+  </div>
+
+  <!-- Slides Container -->
+  <div class="slides-container" id="slidesRoot">
+
+    <!-- SLIDE 0: PORTADA -->
+    <section class="slide active" data-accent="#d4ff00">
+      <div class="slide-eyebrow">ARCHIVO ANUAL · 2026</div>
+      <h1 class="story-title" style="transform: rotate(-2deg);">FELIZ PRIMA VERGA PS3</h1>
+      <p class="brief" style="margin-top:14px;">365 días de alertas de viento Zonda, asados reprogramados por frío, cadenas falsas de WhatsApp y debates técnicos que nadie pidió. Así funcionó el grupo este año.</p>
+    </section>
+
+    <!-- SLIDE 1: TOTAL DE MENSAJES -->
+    <section class="slide" data-accent="#ff2a85">
+      <div class="slide-eyebrow">VOLUMEN TOTAL</div>
+      <h2 class="slide-header">EL RITMO DEL CHAT</h2>
+      <div class="spotlight-card">
+        <div class="badge-number">1.716</div>
+        <div class="badge-label">Mensajes enviados en 2026</div>
+        <div class="card-paragraph">Se registraron 187 días con actividad a lo largo del año, a un promedio de ~9,2 mensajes por jornada activa. El pico horario del grupo ocurrió religiosamente entre las 20:00 y las 23:59 hs.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: MULTIMEDIA -->
+    <section class="slide" data-accent="#00f0ff">
+      <div class="slide-eyebrow">DENSIDAD VISUAL</div>
+      <h2 class="slide-header">ARCHIVOS SIN CONTEXTO</h2>
+      <div class="spotlight-card" style="transform: rotate(1deg); border-color:#00f0ff;">
+        <div class="badge-number" style="color:#00f0ff;">504</div>
+        <div class="badge-label">Envíos multimedia</div>
+        <div class="card-paragraph">El 29,4% del historial fueron fotos, notas de voz, videos y stickers. Más del 60% de todo ese material salió del teléfono de una sola persona: Ariel.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PORTADA PICOS -->
+    <section class="slide" data-accent="#ff5e00">
+      <div class="slide-eyebrow">CRONOLOGÍA</div>
+      <h1 class="story-title" style="color:#ff5e00;">DÍAS DE MAYOR ACTIVIDAD</h1>
+      <p class="brief" style="margin-top:12px;">Las tres jornadas en las que el grupo operó como redacción en vivo, mesa de logística y guardia médica.</p>
+    </section>
+
+    <!-- SLIDE 4: EL RECORD DE JULIO -->
+    <section class="slide" data-accent="#ff5e00">
+      <div class="slide-eyebrow">PUESTO #1 DEL AÑO</div>
+      <h2 class="slide-header">SÁBADO 25 DE JULIO</h2>
+      <div class="accent-tag">52 MENSAJES</div>
+      <p class="brief">La previa y ejecución de la choripaneada en lo de Germán. Incluye a Juan avisando "No es para secos", Mauri consiguiendo choris de puro cerdo, el debate por el provolone y Ariel llevando verduras para la parrilla vegana.</p>
+    </section>
+
+    <!-- SLIDE 5: EL SHOW DE FEDE Y EL CUMPLE -->
+    <section class="slide" data-accent="#ff2a85">
+      <div class="slide-eyebrow">PUESTO #2 DEL AÑO</div>
+      <h2 class="slide-header">VIERNES 18 DE SEPTIEMBRE</h2>
+      <div class="accent-tag" style="background:#ff2a85;">47 MENSAJES</div>
+      <p class="brief">Cumpleaños de Fede Tula el mismo día de su concierto en el Teatro Independencia. Operativo en tiempo real a las 23:30 para encontrar dónde tomar cerveza mientras Juan confesaba haber dicho el nombre de un sapo en público.</p>
+    </section>
+
+    <!-- SLIDE 6: EL ACCIDENTE DE ARIEL -->
+    <section class="slide" data-accent="#8b5cf6">
+      <div class="slide-eyebrow">PUESTO #3 DEL AÑO</div>
+      <h2 class="slide-header">LUNES 23 DE NOVIEMBRE</h2>
+      <div class="accent-tag" style="background:#8b5cf6;">44 MENSAJES</div>
+      <p class="brief">Crónica minuto a minuto con fotos de Ariel desde el shock room mientras le suturaban un dedo con 4 puntos, bajo el consejo de Juan: "Dejá en paz el teléfono culiao, viví a pleno ese momento del orto".</p>
+    </section>
+
+    <!-- SLIDE 7: PORTADA RANKING -->
+    <section class="slide" data-accent="#d4ff00">
+      <div class="slide-eyebrow">ESTADÍSTICAS</div>
+      <h1 class="story-title">EL PODIO 2026</h1>
+      <p class="brief" style="margin-top:12px;">La distribución exacta de participación entre los seis integrantes a lo largo de los doce meses.</p>
+    </section>
+
+    <!-- SLIDE 8: RANKING GRUPAL -->
+    <section class="slide" data-accent="#d4ff00">
+      <div class="slide-eyebrow">TABLA GENERAL (1 A 4)</div>
+      <h2 class="slide-header">LOS QUE SOSTUVIERON EL CHAT</h2>
+      <div class="bars-container">
+        <div class="mini-bar">
+          <div class="bar-stats"><span>1. Ariel Prado</span><span>772 (45,0%)</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="mini-bar">
+          <div class="bar-stats" style="color:#00f0ff;"><span>2. Fede Tula</span><span>328 (19,1%)</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 42.5%; background:#00f0ff;"></div></div>
+        </div>
+        <div class="mini-bar">
+          <div class="bar-stats" style="color:#fbbf24;"><span>3. Mauricio Gelardi</span><span>234 (13,6%)</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 30.3%; background:#fbbf24;"></div></div>
+        </div>
+        <div class="mini-bar">
+          <div class="bar-stats" style="color:#10b981;"><span>4. Juan Vera</span><span>204 (11,9%)</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 26.4%; background:#10b981;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: CONTINUACIÓN RANKING -->
+    <section class="slide" data-accent="#8b5cf6">
+      <div class="slide-eyebrow">TABLA GENERAL (5 Y 6)</div>
+      <h2 class="slide-header">INTERVENCIONES SELECTIVAS</h2>
+      <div class="bars-container">
+        <div class="mini-bar">
+          <div class="bar-stats" style="color:#8b5cf6;"><span>5. Germán Sartori</span><span>115 (6,7%)</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 14.9%; background:#8b5cf6;"></div></div>
+        </div>
+        <div class="mini-bar">
+          <div class="bar-stats" style="color:#ff2a85;"><span>6. Simón</span><span>63 (3,7%)</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 8.2%; background:#ff2a85;"></div></div>
+        </div>
+      </div>
+      <p class="brief" style="margin-top: 20px; font-size:14px; color:rgba(255,255,255,0.65);">
+        Como dato anexo, Meta AI fue invocada 7 veces durante el año para verificar si las casas emiten radón y dibujar a Gandalf tomando mate.
+      </p>
+    </section>
+
+    <!-- SLIDE 10: PORTADA BIZARREADAS -->
+    <section class="slide" data-accent="#00f0ff">
+      <div class="slide-eyebrow">ARCHIVO DE LO INSÓLITO</div>
+      <h1 class="story-title" style="color:#00f0ff;">EPISODIOS DEL AÑO</h1>
+      <p class="brief" style="margin-top:12px;">Tres momentos del historial que merecen quedar asentados en actas.</p>
+    </section>
+
+    <!-- SLIDE 11: ASTROFOTOGRAFÍA Y CORCHOS -->
+    <section class="slide" data-accent="#fbbf24">
+      <div class="slide-eyebrow">INGENIERÍA EN MONTAÑA</div>
+      <h2 class="slide-header">EL CORCHO DE VALLECITOS</h2>
+      <div class="accent-tag" style="background:#fbbf24; color:#000;">17 DE MAYO</div>
+      <p class="brief">A -7 °C y sin disparador remoto para exposiciones nocturnas de 67 segundos, Germán, Fede y Juan resolvieron el problema técnico tomando un vino y sujetando el corcho con una bolsa de residuos sobre el obturador.</p>
+    </section>
+
+    <!-- SLIDE 12: EL COMBATIENTE VERA -->
+    <section class="slide" data-accent="#10b981">
+      <div class="slide-eyebrow">HOMONIMIA HEROICA</div>
+      <h2 class="slide-header">JUAN VERA, TRIPULANTE DEL BELGRANO</h2>
+      <div class="accent-tag" style="background:#10b981; color:#000;">26 DE OCTUBRE</div>
+      <p class="brief">Juan compartió un flyer oficial de Zoom donde figuraba su homónimo veterano de Malvinas y última tripulación del ARA General Belgrano, aclarando: "No sé si conocían esta parte de mi pasado. Los espero en el futuro".</p>
+    </section>
+
+    <!-- SLIDE 13: LA CADENA DEL MUNDIAL -->
+    <section class="slide" data-accent="#ff2a85">
+      <div class="slide-eyebrow">INGENIERÍA SOCIAL</div>
+      <h2 class="slide-header">EL RETORNO DE PORTADORA</h2>
+      <div class="accent-tag" style="background:#ff2a85; color:#000;">18 DE JULIO</div>
+      <p class="brief">Germán escribió una cadena falsa advertiendo que la radiación del solsticio más la final del Mundial iba a quemar los celulares si no reenviaban mensajes largos. A las horas, Ariel ya tenía capturas de grupos vecinos cayendo en la trampa.</p>
+    </section>
+
+    <!-- SLIDE 14: PORTADA INDIVIDUALES -->
+    <section class="slide" data-accent="#d4ff00">
+      <div class="slide-eyebrow">BLOQUE FINAL</div>
+      <h1 class="story-title">LAS 6 FICHAS INDIVIDUALES</h1>
+      <p class="brief" style="margin-top:12px;">El resumen estadístico, los hitos y el vocabulario recurrente de cada uno de los seis integrantes en 2026.</p>
+    </section>
+
+    <!-- SLIDE 15: ARIEL PRADO -->
+    <section class="slide" data-accent="#ff2a85">
+      <div class="avatar-wrapper">AP</div>
+      <h2 class="slide-header" style="color:#ff2a85;">ARIEL PRADO</h2>
+      <div class="accent-tag" style="background:#ff2a85; color:#000;">EL CORRESPONSAL MULTIMEDIAL</div>
+      <div class="bullets">
+        <div class="bullet">• <span class="bullets-label">Volumen:</span> 772 mensajes (45,0% del chat) y 318 envíos multimedia.</div>
+        <div class="bullet">• <span class="bullets-label">Escenario:</span> Debutó como Francis Hear en el FLAT con voz, ukelele y Reaper.</div>
+        <div class="bullet">• <span class="bullets-label">Servicio:</span> Cambió el nombre del grupo más de 10 veces y reportó cada alerta de Zonda.</div>
+        <div class="bullet">• <span class="bullets-label">Obsesión:</span> Armó una planilla checklist con las 1.100 obras de Bach.</div>
+      </div>
+      <div class="badges-list">
+        <span class="minibadge glow">lpm</span>
+        <span class="minibadge">culiado</span>
+        <span class="minibadge">hermoso</span>
+        <span class="minibadge">y etc</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: FEDE TULA -->
+    <section class="slide" data-accent="#00f0ff">
+      <div class="avatar-wrapper">FT</div>
+      <h2 class="slide-header" style="color:#00f0ff;">FEDE TULA</h2>
+      <div class="accent-tag" style="background:#00f0ff; color:#000;">EL FRANCOTIRADOR DEL REMATE</div>
+      <div class="bullets">
+        <div class="bullet">• <span class="bullets-label">Volumen:</span> 328 mensajes (19,1%) y 64 stickers o archivos.</div>
+        <div class="bullet">• <span class="bullets-label">Escenario:</span> Tocó en el Teatro Independencia el día de su cumpleaños.</div>
+        <div class="bullet">• <span class="bullets-label">Sinceridad:</span> Se anotó a la audición de Vendimia y relató en vivo cómo se trabó.</div>
+        <div class="bullet">• <span class="bullets-label">Bautismos:</span> Creador de apodos como Gernest Germinway y Cletirou.</div>
+      </div>
+      <div class="badges-list">
+        <span class="minibadge glow">culiao</span>
+        <span class="minibadge">cola</span>
+        <span class="minibadge">manso</span>
+        <span class="minibadge">papis</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: MAURICIO GELARDI -->
+    <section class="slide" data-accent="#fbbf24">
+      <div class="avatar-wrapper">MG</div>
+      <h2 class="slide-header" style="color:#fbbf24;">MAURICIO GELARDI</h2>
+      <div class="accent-tag" style="background:#fbbf24; color:#000;">EL EMBAJADOR ORIENTAL</div>
+      <div class="bullets">
+        <div class="bullet">• <span class="bullets-label">Volumen:</span> 234 mensajes (13,6% del grupo), activo desde la mañana.</div>
+        <div class="bullet">• <span class="bullets-label">Corresponsalía:</span> Reportó gran parte del año desde Montevideo y Fray Bentos.</div>
+        <div class="bullet">• <span class="bullets-label">Música:</span> Protagonizó el concierto sinfónico con El Dragón Dorado en junio.</div>
+        <div class="bullet">• <span class="bullets-label">Cierre:</span> Convocó al picnic con pernil de diciembre para despedir el año.</div>
+      </div>
+      <div class="badges-list">
+        <span class="minibadge glow">wachis</span>
+        <span class="minibadge">qué lindo</span>
+        <span class="minibadge">ayayai</span>
+        <span class="minibadge">✨🫶🏻💪🏻</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: JUAN VERA -->
+    <section class="slide" data-accent="#10b981">
+      <div class="avatar-wrapper">JV</div>
+      <h2 class="slide-header" style="color:#10b981;">JUAN VERA</h2>
+      <div class="accent-tag" style="background:#10b981; color:#000;">EL CABALLERO DE SAN MARTÍN</div>
+      <div class="bullets">
+        <div class="bullet">• <span class="bullets-label">Volumen:</span> 204 mensajes (11,9%) y 50 envíos multimedia.</div>
+        <div class="bullet">• <span class="bullets-label">Ingeniería:</span> Conectó cables HDMI cruzados para ver el Mundial tras la caída de RojaDirecta.</div>
+        <div class="bullet">• <span class="bullets-label">Archivo:</span> Se adjudicó el éxito del concierto tras imprimir las partituras en alto contraste.</div>
+        <div class="bullet">• <span class="bullets-label">Sentencia:</span> "Acordate que son guitarristas, nos sirven pa bosta".</div>
+      </div>
+      <div class="badges-list">
+        <span class="minibadge glow">buenas</span>
+        <span class="minibadge">guachines</span>
+        <span class="minibadge">beh</span>
+        <span class="minibadge">culiao</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: GERMÁN -->
+    <section class="slide" data-accent="#d4ff00">
+      <div class="avatar-wrapper">GS</div>
+      <h2 class="slide-header" style="color:#d4ff00;">GERMÁN SARTORI</h2>
+      <div class="accent-tag">EL CURADOR DE DATOS Y DEBATES</div>
+      <div class="bullets">
+        <div class="bullet">• <span class="bullets-label">Volumen:</span> 115 mensajes (6,7%), con el promedio más alto de palabras por mensaje (17,4).</div>
+        <div class="bullet">• <span class="bullets-label">Apertura:</span> Regaló el 1 de enero la sonificación MIDI de todo el chat 2025.</div>
+        <div class="bullet">• <span class="bullets-label">Expediciones:</span> Residencia en Córdoba, ciudadanía italiana y astrofotos en Vallecitos.</div>
+        <div class="bullet">• <span class="bullets-label">Hallazgos:</span> Descubrió el programa semanal de ascensores y propuso Cortázar con zombies.</div>
+      </div>
+      <div class="badges-list">
+        <span class="minibadge glow">vengo a contarles</span>
+        <span class="minibadge">promover el diálogo</span>
+        <span class="minibadge">bizarro</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: SIMÓN -->
+    <section class="slide" data-accent="#8b5cf6">
+      <div class="avatar-wrapper">S</div>
+      <h2 class="slide-header" style="color:#8b5cf6;">SIMÓN</h2>
+      <div class="accent-tag" style="background:#8b5cf6; color:#000;">EL MONJE MINIMALISTA</div>
+      <div class="bullets">
+        <div class="bullet">• <span class="bullets-label">Volumen:</span> 63 mensajes (3,7%), con un 23,8% de stickers o contenido visual.</div>
+        <div class="bullet">• <span class="bullets-label">Montaña:</span> Organizó la subida de trekking a Vallecitos y Las Veguitas.</div>
+        <div class="bullet">• <span class="bullets-label">Timing:</span> Celebró haberse mudado de Rufino justo antes de las inundaciones de noviembre.</div>
+        <div class="bullet">• <span class="bullets-label">Rescate:</span> Salvó la juntada nocturna llevando vino y pizzas caseras de su vecina.</div>
+      </div>
+      <div class="badges-list">
+        <span class="minibadge glow">bueeee</span>
+        <span class="minibadge">mierda</span>
+        <span class="minibadge">pinta</span>
+        <span class="minibadge">culea</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: CÁPSULA DE CITAS -->
+    <section class="slide" data-accent="#ff2a85">
+      <div class="slide-eyebrow">REGISTRO TEXTUAL</div>
+      <h2 class="slide-header">DOS DEFINICIONES DEL AÑO</h2>
+      <div class="quotation-style">
+        "Arthur Brooks, catedrático de Harvard: Para ser felices, hay que tener amigos inútiles. Decirle eso a un amigo es lo más bonito que se le puede decir."
+        <span class="cite">— Ariel Prado, 8 de julio de 2026</span>
+      </div>
+      <div class="quotation-style" style="border-color:#00f0ff;">
+        "Lo mejor es no saber. Prácticamente lo único."
+        <span class="cite">— Simón, 22 de agosto de 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 22: DESPEDIDA -->
+    <section class="slide" data-accent="#d4ff00">
+      <div class="slide-eyebrow">CIERRE DE ARCHIVO · 2026</div>
+      <h1 class="story-title" style="font-size:3rem; line-height:0.92;">FIN DEL RESUMEN ANUAL</h1>
+      <p class="brief" style="margin-top:14px;">1.716 mensajes, 14 cambios de nombre y ninguna juntada organizada con más de 48 horas de anticipación. Nos vemos en el historial 2027.</p>
+    </section>
+
+  </div>
+
+  <!-- Controles Inferiores -->
+  <div class="slides-footer">
+    <button class="story-nav-btn" id="btnSPrev">◀</button>
+    <span class="index-indicator" id="storyIdx">01 / 23</span>
+    <button class="story-nav-btn" id="btnSNext">▶</button>
+  </div>
+
+  <audio id="localAudioPlayer" src="musica.mp3" loop preload="none"></audio>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progressRoot = document.getElementById('progressRoot');
+  const storyIdx = document.getElementById('storyIdx');
+  const btnSPrev = document.getElementById('btnSPrev');
+  const btnSNext = document.getElementById('btnSNext');
+  const btnMusicPlay = document.getElementById('btnMusicPlay');
+  const localAudioPlayer = document.getElementById('localAudioPlayer');
+  let currentIndex = 0;
+
+  slides.forEach(() => {
+    const p = document.createElement('div');
+    p.className = 'progress-step';
+    progressRoot.appendChild(p);
+  });
+  const steps = Array.from(document.querySelectorAll('.progress-step'));
+
+  function updateStory(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= slides.length) idx = slides.length - 1;
+
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    steps.forEach((st, i) => {
+      st.classList.toggle('active', i === idx);
+      st.classList.toggle('viewed', i < idx);
+    });
+
+    currentIndex = idx;
+    storyIdx.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    
+    const currentAccent = slides[idx].dataset.accent || '#d4ff00';
+    document.documentElement.style.setProperty('--accent', currentAccent);
+
+    btnSPrev.disabled = idx === 0;
+    btnSNext.disabled = idx === slides.length - 1;
+  }
+
+  let touchStartX = 0;
+  let swiped = false;
+
+  document.getElementById('tapLeft').addEventListener('click', () => {
+    if (swiped) { swiped = false; return; }
+    updateStory(currentIndex - 1);
+  });
+  document.getElementById('tapRight').addEventListener('click', () => {
+    if (swiped) { swiped = false; return; }
+    updateStory(currentIndex + 1);
+  });
+
+  btnSPrev.addEventListener('click', () => updateStory(currentIndex - 1));
+  btnSNext.addEventListener('click', () => updateStory(currentIndex + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      if (e.key === ' ') e.preventDefault();
+      updateStory(currentIndex + 1);
+    } else if (e.key === 'ArrowLeft') {
+      updateStory(currentIndex - 1);
+    }
+  });
+
+  document.getElementById('storyShell').addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    swiped = false;
+  }, { passive: true });
+
+  document.getElementById('storyShell').addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      swiped = true;
+      if (dx < 0) updateStory(currentIndex + 1);
+      else updateStory(currentIndex - 1);
+    }
+  }, { passive: true });
+
+  btnMusicPlay.addEventListener('click', () => {
+    if (localAudioPlayer.paused) {
+      localAudioPlayer.play().then(() => {
+        btnMusicPlay.classList.add('playing');
+        btnMusicPlay.textContent = '❚❚ PAUSAR';
+      }).catch(() => {
+        alert("No se encontró 'musica.mp3' en la carpeta del proyecto.");
+      });
+    } else {
+      localAudioPlayer.pause();
+      btnMusicPlay.classList.remove('playing');
+      btnMusicPlay.textContent = '▶ PLAY MÚSICA';
+    }
+  });
+
+  updateStory(0);
+</script>
+</body>
+</html>
